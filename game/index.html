@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gilded Gale — Duel of the Storm Cards</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="table">
+    <div class="rail rail-top"></div>
+    <div class="rail rail-bottom"></div>
+
+    <!-- Opponent -->
+    <section id="foe-zone" aria-label="Opponent">
+      <div class="hero foe-hero" id="foe-hero" title="Captain Vex — click to attack her directly">
+        <div class="portrait foe-portrait"><span class="portrait-glyph">&#9760;</span></div>
+        <div class="hero-name">CAPTAIN VEX</div>
+        <div class="hero-sub">Scourge of the Gale Coast</div>
+        <div class="life-orb" id="foe-life">20</div>
+        <div class="energy-row" id="foe-energy"></div>
+      </div>
+      <div id="foe-hand" class="hand foe-hand" aria-label="Opponent hand"></div>
+      <div class="deck-pile foe-deck"><div class="deck-back"></div><span id="foe-deck-count">20</span></div>
+    </section>
+
+    <!-- Battlefield -->
+    <section id="board" aria-label="Battlefield">
+      <div class="lane-row foe-lane" id="foe-board"></div>
+      <div id="midline">
+        <span class="mid-gem">&#10022;</span>
+        <div id="banner">Your move, duelist</div>
+        <span class="mid-gem">&#10022;</span>
+      </div>
+      <div class="lane-row player-lane" id="player-board"></div>
+    </section>
+
+    <!-- Player -->
+    <section id="player-zone" aria-label="You">
+      <div class="hero player-hero" id="player-hero">
+        <div class="portrait player-portrait"><span class="portrait-glyph">&#9876;</span></div>
+        <div class="hero-name">YOU</div>
+        <div class="hero-sub">Stormcaller of the Gilded Gale</div>
+        <div class="life-orb" id="player-life">20</div>
+        <div class="energy-row" id="player-energy"></div>
+      </div>
+      <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+      <div class="side-panel">
+        <div class="deck-pile player-deck"><div class="deck-back"></div><span id="player-deck-count">20</span></div>
+        <button id="end-turn" type="button">END TURN <small>[Space]</small></button>
+        <div id="score-box">
+          <div>Round <b id="score-round">1</b></div>
+          <div>Damage dealt <b id="score-damage">0</b></div>
+          <div>Cards played <b id="score-played">0</b></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="hint">Click a card (or press <b>1–7</b>) to play it &middot; click a ready creature, then a target, to attack &middot; <b>Space</b> ends turn &middot; <b>R</b> restarts</div>
+    <div id="toast" role="status"></div>
+    <div id="fx-layer"></div>
+
+    <!-- Title screen -->
+    <div id="title-screen" class="overlay">
+      <div class="title-card">
+        <div class="title-suits"><span class="s-ember">&#9829;</span><span class="s-tide">&#9824;</span><span class="s-thorn">&#9827;</span><span class="s-star">&#9830;</span></div>
+        <h1>GILDED GALE</h1>
+        <p class="tagline">Duel of the Storm Cards</p>
+        <p class="how">Captain Vex has seized the Gale Coast lighthouse. Outplay her crew
+          card by card: spend <b>Gale</b> to summon creatures and cast spells, strike her
+          life from <b>20</b> to <b>0</b> — before she does the same to you.</p>
+        <ul class="rules">
+          <li><b>1–7 / click</b> — play a card from your hand</li>
+          <li><b>Click creature → target</b> — attack (creatures wake next round)</li>
+          <li><b>Space</b> — end turn &nbsp;&middot;&nbsp; <b>R</b> — restart</li>
+          <li>Four suits: <span class="s-ember">Ember</span> burns, <span class="s-tide">Tide</span> draws,
+              <span class="s-thorn">Thorn</span> guards, <span class="s-star">Star</span> strikes true</li>
+        </ul>
+        <button id="start-btn" type="button">BEGIN THE DUEL</button>
+        <p class="credit">An original card game &middot; keyboard + mouse &middot; no network, all in your browser</p>
+      </div>
+    </div>
+
+    <!-- End screen -->
+    <div id="end-screen" class="overlay hidden">
+      <div class="title-card end-card">
+        <div id="end-glyph">&#10022;</div>
+        <h1 id="end-title">VICTORY</h1>
+        <p class="tagline" id="end-line">The lighthouse burns gold again.</p>
+        <div id="end-stats"></div>
+        <button id="again-btn" type="button">DUEL AGAIN</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="src/cards.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
